@@ -2,6 +2,8 @@
 
 Le jeu du pendu dans le navigateur, écrit en HTML, CSS et JavaScript, sans bibliothèque ni serveur.
 
+**Jouer en ligne : https://kardiguemagassa.github.io/le-pendu/**
+
 Il s'agit de la réécriture d'un projet réalisé en groupe en 2022, pendant une formation Java/JavaScript. La version d'origine tournait sur Tomcat, avec une servlet Java et des pages JSP. Celle-ci tient en cinq fichiers.
 
 ## Lancer le jeu
