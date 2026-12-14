@@ -1,0 +1,444 @@
+/* Ambiance : table de jeu de société — feutre vert, tuiles orange en relief, chevalet en bois */
+:root {
+  --feutre: #1d5c47;
+  --feutre-fonce: #123d2f;
+  --bois: #a4672f;
+  --bois-fonce: #6e3f17;
+  --tuile: #ff8a1f;
+  --tuile-tranche: #b9560a;
+  --craie: #f6f3ea;
+  --rouge: #ff5a5f;
+  --vert: #8be3a1;
+  --focus: #ffd447;
+
+  --police: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--police);
+  color: var(--craie);
+  background:
+    radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0, 0, 0, 0.35) 100%),
+    var(--feutre);
+  background-attachment: fixed;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Tuiles (élément central de l'identité) ---------- */
+.tuile {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 0.18em;
+  background: var(--tuile);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 0.12em 0 var(--tuile-tranche),
+    0 0.2em 0.35em rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  border: none;
+  border-radius: 999px;
+  padding: 0.7em 1.6em;
+  font-weight: 700;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.bouton-principal {
+  background: var(--tuile);
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 5px 0 var(--tuile-tranche), 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+.bouton-principal:hover { filter: brightness(1.07); }
+.bouton-principal:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--tuile-tranche); }
+
+.bouton-discret {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(246, 243, 234, 0.35);
+  font-size: 1rem;
+}
+.bouton-discret:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* ============ Page d'accueil ============ */
+#accueil {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2.5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.titre-suspendu {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  font-weight: 800;
+}
+
+.petit-titre {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
+/* La corde tendue d'où pendent les lettres */
+.corde {
+  position: relative;
+  display: flex;
+  gap: clamp(0.4rem, 2vw, 1rem);
+  padding: 0 1.5rem;
+  padding-top: clamp(2rem, 6vw, 3.5rem);
+  font-size: clamp(3rem, 12vw, 6.5rem);
+}
+.corde::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(115deg, #d9b27c 0 6px, #a77b45 6px 10px);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.pendante {
+  position: relative;
+  transform-origin: 50% calc(-1 * clamp(2rem, 6vw, 3.5rem));
+  animation: balance 2.8s cubic-bezier(0.36, 0, 0.3, 1) both;
+}
+/* La ficelle de chaque lettre */
+.pendante::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: clamp(2rem, 6vw, 3.5rem);
+  background: #d9b27c;
+  transform: translateX(-50%);
+}
+.pendante:nth-child(2) { animation-delay: 0.08s; }
+.pendante:nth-child(3) { animation-delay: 0.16s; }
+.pendante:nth-child(4) { animation-delay: 0.24s; }
+/* Le U reste un peu de travers : c'est lui le pendu */
+.pendante:nth-child(5) { animation-name: balance-final; animation-delay: 0.32s; }
+
+@keyframes balance {
+  0%   { transform: rotate(14deg); }
+  25%  { transform: rotate(-9deg); }
+  50%  { transform: rotate(5deg); }
+  75%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes balance-final {
+  0%   { transform: rotate(20deg); }
+  25%  { transform: rotate(-6deg); }
+  50%  { transform: rotate(12deg); }
+  75%  { transform: rotate(5deg); }
+  100% { transform: rotate(6deg); }
+}
+
+.accroche {
+  max-width: 40ch;
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.reglages {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+legend {
+  margin: 0 auto 0.9rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.choix-longueur {
+  display: flex;
+  gap: 0.7rem;
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+}
+.choix-longueur input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.choix-longueur .tuile {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--craie);
+  box-shadow: inset 0 0 0 2px rgba(246, 243, 234, 0.3);
+  transition: transform 0.15s, background 0.15s;
+}
+.choix-longueur label:hover .tuile { background: rgba(255, 255, 255, 0.18); }
+.choix-longueur input:checked + .tuile {
+  background: var(--tuile);
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 0.12em 0 var(--tuile-tranche),
+    0 0.25em 0.4em rgba(0, 0, 0, 0.35);
+}
+.choix-longueur input:focus-visible + .tuile {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ============ Écran de jeu ============ */
+#jeu {
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 2.5rem;
+}
+
+.barre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(1rem, 4vw, 2.5rem);
+}
+
+.logo {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.plateau {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  padding-bottom: 3rem;
+  grid-template-columns: minmax(200px, 0.8fr) 1.4fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .plateau { grid-template-columns: 1fr; }
+  #pendu { width: 200px; }
+}
+
+/* ---------- Pendu (dessin à la craie) ---------- */
+.zone-pendu {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+#pendu {
+  width: clamp(200px, 28vw, 380px);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#pendu .potence { stroke: var(--bois); stroke-width: 9; }
+#pendu .corde-svg { stroke: #d9b27c; stroke-width: 4; }
+#pendu .bonhomme { stroke: var(--craie); stroke-width: 6; transition: stroke 0.4s; }
+#pendu .etape { opacity: 0; transition: opacity 0.35s; }
+#pendu .etape.visible { opacity: 1; }
+#pendu.perdu .bonhomme { stroke: var(--rouge); }
+#pendu.gagne .bonhomme { stroke: var(--vert); }
+
+#pendu.secousse { animation: secousse 0.35s; }
+@keyframes secousse {
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.vies { text-align: center; }
+#pastilles { display: flex; gap: 0.45rem; justify-content: center; }
+.pastille {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--craie);
+  transition: background 0.3s, transform 0.3s;
+}
+.pastille.perdue { background: rgba(246, 243, 234, 0.18); transform: scale(0.8); }
+#erreurs { margin: 0.5rem 0 0; font-weight: 600; opacity: 0.85; }
+
+/* ---------- Mot et chevalet ---------- */
+.zone-mot {
+  display: grid;
+  justify-items: center;
+  gap: 2.2rem;
+}
+
+#message {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: clamp(1.2rem, 3vw, 1.9rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.chevalet {
+  position: relative;
+  padding: 0 0.6rem 1rem;
+  font-size: clamp(1.7rem, 6vw, 3.8rem);
+}
+/* Le bois du chevalet, sous les tuiles */
+.chevalet::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.1rem;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(var(--bois), var(--bois-fonce));
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+#mot { display: flex; gap: 0.12em; position: relative; z-index: 1; }
+
+.emplacement {
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  aspect-ratio: 1;
+  border-radius: 0.18em;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+.revelee { animation: pose 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes pose {
+  from { transform: translateY(-0.6em) rotateX(90deg); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* ---------- Clavier ---------- */
+#clavier {
+  display: grid;
+  gap: 0.45em;
+  font-size: clamp(1.05rem, 3.6vw, 2.1rem);
+}
+.rangee { display: flex; gap: 0.35em; justify-content: center; }
+
+.touche {
+  width: 1.9em;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.2s;
+}
+.touche:not(:disabled):hover { filter: brightness(1.08); }
+.touche:not(:disabled):active {
+  transform: translateY(0.1em);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 0.02em 0 var(--tuile-tranche);
+}
+.touche:disabled { cursor: default; }
+
+/* Lettre jouée : la tuile s'enfonce dans le tapis */
+.touche.bonne,
+.touche.fausse {
+  transform: translateY(0.1em);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.touche.bonne { background: #2f8a5f; color: var(--vert); }
+.touche.fausse {
+  position: relative;
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(246, 243, 234, 0.35);
+}
+.touche.fausse::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1.5px), var(--rouge) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--rouge) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+
+/* ============ Fin de partie ============ */
+#fin {
+  width: min(92vw, 460px);
+  padding: 2rem 1.5rem;
+  border: none;
+  border-radius: 20px;
+  background: var(--feutre-fonce);
+  color: var(--craie);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+#fin::backdrop { background: rgba(8, 25, 19, 0.6); backdrop-filter: blur(3px); }
+#fin[open] { animation: apparition 0.3s ease-out; }
+@keyframes apparition {
+  from { transform: translateY(16px) scale(0.97); opacity: 0; }
+}
+
+#fin h2 { margin: 0 0 1.2rem; font-size: 2.6rem; font-weight: 800; }
+#fin.gagne h2 { color: var(--vert); }
+#fin.perdu h2 { color: var(--rouge); }
+
+.mot-final {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.12em;
+  font-size: clamp(1.5rem, 7vw, 2.2rem);
+}
+#fin.perdu .mot-final .tuile { background: #c4473f; box-shadow: 0 0.12em 0 #7c2621; }
+
+#fin p { margin: 1.2rem 0 1.6rem; font-size: 1.1rem; line-height: 1.5; opacity: 0.9; }
+
+.fin-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+.fin-actions .bouton-principal { font-size: 1.15rem; }
+
+/* ---------- Mouvements réduits ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pendante:nth-child(5) { transform: rotate(6deg); }
+}
+
+/* ============ Confettis de victoire ============ */
+#confettis {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: none; /* les clics passent à travers, jusqu'aux boutons */
+}

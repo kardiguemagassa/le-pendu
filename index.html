@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Pendu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ Page d'accueil ============ -->
+  <section id="accueil" class="ecran">
+    <h1 class="titre-suspendu" aria-label="Le Pendu">
+      <span class="petit-titre" aria-hidden="true">Le</span>
+      <span class="corde" aria-hidden="true">
+        <span class="tuile pendante">P</span>
+        <span class="tuile pendante">E</span>
+        <span class="tuile pendante">N</span>
+        <span class="tuile pendante">D</span>
+        <span class="tuile pendante">U</span>
+      </span>
+    </h1>
+
+    <p class="accroche">Trouvez le mot mystère avant que le bonhomme soit pendu. Vous avez droit à 6 erreurs.</p>
+
+    <form id="form-partie" class="reglages">
+      <fieldset>
+        <legend>Combien de lettres ?</legend>
+        <div class="choix-longueur">
+          <label><input type="radio" name="longueur" value="4"><span class="tuile">4</span></label>
+          <label><input type="radio" name="longueur" value="5"><span class="tuile">5</span></label>
+          <label><input type="radio" name="longueur" value="6" checked><span class="tuile">6</span></label>
+          <label><input type="radio" name="longueur" value="7"><span class="tuile">7</span></label>
+          <label><input type="radio" name="longueur" value="8"><span class="tuile">8</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="bouton bouton-principal">Jouer</button>
+    </form>
+  </section>
+
+  <!-- ============ Écran de jeu ============ -->
+  <section id="jeu" class="ecran" hidden>
+    <header class="barre">
+      <button type="button" id="retour-accueil" class="logo">Le Pendu</button>
+      <button type="button" id="nouvelle-partie" class="bouton bouton-discret">Nouvelle partie</button>
+    </header>
+
+    <div class="plateau">
+      <div class="zone-pendu">
+        <svg id="pendu" viewBox="0 0 200 220" role="img" aria-label="Dessin du pendu">
+          <g class="potence">
+            <line x1="20" y1="210" x2="150" y2="210" />
+            <line x1="50" y1="210" x2="50" y2="15" />
+            <line x1="46" y1="15" x2="145" y2="15" />
+            <line x1="50" y1="48" x2="83" y2="15" />
+          </g>
+          <line class="corde-svg" x1="140" y1="15" x2="140" y2="40" />
+          <g class="bonhomme">
+            <circle class="etape" cx="140" cy="57" r="17" />
+            <line class="etape" x1="140" y1="74" x2="140" y2="135" />
+            <line class="etape" x1="140" y1="90" x2="115" y2="117" />
+            <line class="etape" x1="140" y1="90" x2="165" y2="117" />
+            <line class="etape" x1="140" y1="135" x2="118" y2="172" />
+            <line class="etape" x1="140" y1="135" x2="162" y2="172" />
+          </g>
+        </svg>
+        <div class="vies" aria-live="polite">
+          <div id="pastilles" aria-hidden="true"></div>
+          <p id="erreurs"></p>
+        </div>
+      </div>
+
+      <div class="zone-mot">
+        <p id="message" aria-live="polite"></p>
+        <div class="chevalet">
+          <div id="mot" aria-label="Mot à trouver"></div>
+        </div>
+        <div id="clavier" aria-label="Clavier"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Fin de partie ============ -->
+  <dialog id="fin">
+    <h2 id="fin-titre"></h2>
+    <div id="fin-mot" class="mot-final" aria-hidden="true"></div>
+    <p id="fin-texte"></p>
+    <div class="fin-actions">
+      <button type="button" id="rejouer" class="bouton bouton-principal">Rejouer</button>
+      <button type="button" id="changer" class="bouton bouton-discret">Changer de longueur</button>
+    </div>
+  </dialog>
+
+  <!-- Confettis de victoire : popover pour passer au-dessus de la fenêtre de fin -->
+  <canvas id="confettis" popover="manual" aria-hidden="true"></canvas>
+
+  <script src="js/mots.js"></script>
+  <script src="js/jeu.js"></script>
+  <script src="js/confettis.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
