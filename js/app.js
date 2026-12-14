@@ -146,7 +146,10 @@ function finDePartie() {
   }))
   el.fin.className = gagne ? 'gagne' : 'perdu'
   el.fin.showModal()
-  if (gagne) lancerConfettis(document.getElementById('confettis'))
+  if (gagne) {
+    lancerConfettis(document.getElementById('confettis'))
+    jouerSonVictoire()
+  }
 }
 
 function afficherMessage(texte) {

@@ -28,6 +28,7 @@ La police (Bricolage Grotesque) est chargée depuis Google Fonts. Sans connexion
     ├── mots.js       le dictionnaire et le tirage d'un mot au hasard
     ├── jeu.js        les règles (classe Partie), sans lien avec la page
     ├── confettis.js  la pluie de confettis en cas de victoire
+    ├── son.js        la fanfare de victoire
     └── app.js        l'affichage et les interactions
 ```
 
@@ -66,6 +67,10 @@ Construit le clavier AZERTY et le chevalet, met à jour le dessin du pendu et af
 ### `confettis.js`
 
 Quand on gagne, deux canons tirent des confettis depuis les coins du bas, puis une pluie tombe du haut de l’écran pendant 5 secondes. Le dessin se fait dans un `<canvas>` placé au-dessus de la fenêtre de fin, sans bibliothèque.
+
+### `son.js`
+
+Joue une petite fanfare quand on gagne : un arpège montant, un accord final et quelques notes aiguës. Les notes sont générées par le navigateur avec la Web Audio API, sans fichier audio.
 
 ### `styles.css`
 
