@@ -22,13 +22,13 @@ La police (Bricolage Grotesque) est chargée depuis Google Fonts. Sans connexion
 ## Organisation des fichiers
 
 ```
-├── index.html        la page : accueil, écran de jeu, fenêtre de fin
+├── index.html        la page : menu, accueil, jeu, règles, fin de partie, pied de page
 ├── css/styles.css    le design
 └── js/
     ├── mots.js       le dictionnaire et le tirage d'un mot au hasard
     ├── jeu.js        les règles (classe Partie), sans lien avec la page
     ├── confettis.js  la pluie de confettis en cas de victoire
-    ├── son.js        la fanfare de victoire
+    ├── son.js        les sons du jeu (victoire, défaite, lettres)
     └── app.js        l'affichage et les interactions
 ```
 
@@ -70,7 +70,13 @@ Quand on gagne, deux canons tirent des confettis depuis les coins du bas, puis u
 
 ### `son.js`
 
-Joue une petite fanfare quand on gagne : un arpège montant, un accord final et quelques notes aiguës. Les notes sont générées par le navigateur avec la Web Audio API, sans fichier audio.
+Tous les sons sont générés par le navigateur avec la Web Audio API, sans fichier audio.
+
+- **Sons de victoire**, au choix dans le menu « Son » : *Feu d’artifice* (sifflements, explosions, fanfare et foule), *Arcade* (jingle 8 bits), *Fanfare* (appel de trompettes) et *Applaudissements*. Le bouton ▶ permet d’écouter chacun.
+- **Son de défaite** : un trombone triste.
+- **Petits sons** à chaque lettre, différents pour une bonne et une mauvaise lettre.
+
+Le choix du son et l’option « Couper tous les sons » sont mémorisés dans le navigateur (`localStorage`).
 
 ### `styles.css`
 

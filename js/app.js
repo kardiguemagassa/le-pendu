@@ -19,6 +19,10 @@ const el = {
   finTitre: document.getElementById('fin-titre'),
   finMot: document.getElementById('fin-mot'),
   finTexte: document.getElementById('fin-texte'),
+  regles: document.getElementById('regles'),
+  choixSons: document.getElementById('choix-sons'),
+  muet: document.getElementById('muet'),
+  boutonSon: document.getElementById('ouvrir-son'),
 }
 
 let partie = null
@@ -112,13 +116,15 @@ function majPendu() {
 
 /* ---------- Déroulement ---------- */
 function jouer(lettre) {
-  if (!partie || el.jeu.hidden || el.fin.open) return
+  if (!partie || el.jeu.hidden || el.fin.open || el.regles.open) return
   const resultat = partie.jouer(lettre)
   if (resultat === 'deja' || resultat === 'fini') return
 
   majClavier()
   majChevalet()
   majPendu()
+
+  if (!partie.estTerminee()) jouerSonLettre(resultat === 'bonne')
 
   if (resultat === 'mauvaise') {
     secouer(el.pendu)
@@ -144,11 +150,14 @@ function finDePartie() {
     t.textContent = l
     return t
   }))
-  el.fin.className = gagne ? 'gagne' : 'perdu'
+  el.fin.classList.toggle('gagne', gagne)
+  el.fin.classList.toggle('perdu', !gagne)
   el.fin.showModal()
   if (gagne) {
     lancerConfettis(document.getElementById('confettis'))
     jouerSonVictoire()
+  } else {
+    jouerSonDefaite()
   }
 }
 
@@ -169,7 +178,9 @@ el.formulaire.addEventListener('submit', event => {
 })
 
 document.getElementById('nouvelle-partie').addEventListener('click', afficherAccueil)
-document.getElementById('retour-accueil').addEventListener('click', afficherAccueil)
+document.getElementById('logo').addEventListener('click', afficherAccueil)
+document.getElementById('ouvrir-regles').addEventListener('click', () => el.regles.showModal())
+document.getElementById('pied-regles').addEventListener('click', () => el.regles.showModal())
 document.getElementById('rejouer').addEventListener('click', () => demarrer())
 document.getElementById('changer').addEventListener('click', afficherAccueil)
 
@@ -180,5 +191,49 @@ document.addEventListener('keydown', event => {
   if (lettre.length === 1 && ALPHABET.includes(lettre)) jouer(lettre)
 })
 
+/* ---------- Menu « Son » ---------- */
+function creerChoixSons() {
+  for (const [nom, libelle] of Object.entries(SONS_VICTOIRE)) {
+    const ligne = document.createElement('div')
+    ligne.className = 'choix-son'
+
+    const label = document.createElement('label')
+    const radio = document.createElement('input')
+    radio.type = 'radio'
+    radio.name = 'son-victoire'
+    radio.value = nom
+    radio.checked = nom === reglagesSon.victoire
+    radio.addEventListener('change', () => choisirSonVictoire(nom))
+    label.append(radio, ' ', libelle)
+
+    const ecouter = document.createElement('button')
+    ecouter.type = 'button'
+    ecouter.className = 'ecouter'
+    ecouter.setAttribute('aria-label', `Écouter « ${libelle} »`)
+    ecouter.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>'
+    ecouter.addEventListener('click', () => {
+      radio.checked = true
+      choisirSonVictoire(nom)
+      jouerSonVictoire(nom, true)
+    })
+
+    ligne.append(label, ecouter)
+    el.choixSons.append(ligne)
+  }
+
+  el.muet.checked = reglagesSon.muet
+  el.muet.addEventListener('change', () => {
+    couperSon(el.muet.checked)
+    majBoutonSon()
+  })
+  majBoutonSon()
+}
+
+function majBoutonSon() {
+  el.boutonSon.classList.toggle('muet', reglagesSon.muet)
+  el.boutonSon.setAttribute('aria-label', reglagesSon.muet ? 'Son coupé, ouvrir les réglages du son' : 'Réglages du son')
+}
+
 /* ---------- Initialisation ---------- */
 creerClavier()
+creerChoixSons()

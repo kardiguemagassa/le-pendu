@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Pendu</title>
+  <meta name="description" content="Le jeu du pendu en français, jouable dans le navigateur.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='6' y='6' width='88' height='88' rx='16' fill='%23ff8a1f'/><text x='50' y='72' font-size='62' font-weight='800' font-family='sans-serif' text-anchor='middle' fill='white'>P</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -11,80 +13,144 @@
 </head>
 <body>
 
-  <!-- ============ Page d'accueil ============ -->
-  <section id="accueil" class="ecran">
-    <h1 class="titre-suspendu" aria-label="Le Pendu">
-      <span class="petit-titre" aria-hidden="true">Le</span>
-      <span class="corde" aria-hidden="true">
-        <span class="tuile pendante">P</span>
-        <span class="tuile pendante">E</span>
-        <span class="tuile pendante">N</span>
-        <span class="tuile pendante">D</span>
-        <span class="tuile pendante">U</span>
-      </span>
-    </h1>
+  <!-- ============ Barre de menu ============ -->
+  <nav class="menu" aria-label="Menu principal">
+    <button type="button" id="logo" class="logo">
+      <span class="tuile logo-tuile" aria-hidden="true">P</span>
+      <span>Le Pendu</span>
+    </button>
 
-    <p class="accroche">Trouvez le mot mystère avant que le bonhomme soit pendu. Vous avez droit à 6 erreurs.</p>
-
-    <form id="form-partie" class="reglages">
-      <fieldset>
-        <legend>Combien de lettres ?</legend>
-        <div class="choix-longueur">
-          <label><input type="radio" name="longueur" value="4"><span class="tuile">4</span></label>
-          <label><input type="radio" name="longueur" value="5"><span class="tuile">5</span></label>
-          <label><input type="radio" name="longueur" value="6" checked><span class="tuile">6</span></label>
-          <label><input type="radio" name="longueur" value="7"><span class="tuile">7</span></label>
-          <label><input type="radio" name="longueur" value="8"><span class="tuile">8</span></label>
-        </div>
-      </fieldset>
-      <button type="submit" class="bouton bouton-principal">Jouer</button>
-    </form>
-  </section>
-
-  <!-- ============ Écran de jeu ============ -->
-  <section id="jeu" class="ecran" hidden>
-    <header class="barre">
-      <button type="button" id="retour-accueil" class="logo">Le Pendu</button>
-      <button type="button" id="nouvelle-partie" class="bouton bouton-discret">Nouvelle partie</button>
-    </header>
-
-    <div class="plateau">
-      <div class="zone-pendu">
-        <svg id="pendu" viewBox="0 0 200 220" role="img" aria-label="Dessin du pendu">
-          <g class="potence">
-            <line x1="20" y1="210" x2="150" y2="210" />
-            <line x1="50" y1="210" x2="50" y2="15" />
-            <line x1="46" y1="15" x2="145" y2="15" />
-            <line x1="50" y1="48" x2="83" y2="15" />
-          </g>
-          <line class="corde-svg" x1="140" y1="15" x2="140" y2="40" />
-          <g class="bonhomme">
-            <circle class="etape" cx="140" cy="57" r="17" />
-            <line class="etape" x1="140" y1="74" x2="140" y2="135" />
-            <line class="etape" x1="140" y1="90" x2="115" y2="117" />
-            <line class="etape" x1="140" y1="90" x2="165" y2="117" />
-            <line class="etape" x1="140" y1="135" x2="118" y2="172" />
-            <line class="etape" x1="140" y1="135" x2="162" y2="172" />
-          </g>
-        </svg>
-        <div class="vies" aria-live="polite">
-          <div id="pastilles" aria-hidden="true"></div>
-          <p id="erreurs"></p>
-        </div>
-      </div>
-
-      <div class="zone-mot">
-        <p id="message" aria-live="polite"></p>
-        <div class="chevalet">
-          <div id="mot" aria-label="Mot à trouver"></div>
-        </div>
-        <div id="clavier" aria-label="Clavier"></div>
-      </div>
+    <div class="menu-liens">
+      <button type="button" id="nouvelle-partie" class="menu-lien">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span>Nouvelle partie</span>
+      </button>
+      <button type="button" id="ouvrir-regles" class="menu-lien">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" /></svg>
+        <span>Règles</span>
+      </button>
+      <button type="button" id="ouvrir-son" class="menu-lien" popovertarget="panneau-son">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="onde" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /><path class="barre-muet" d="M16 9l6 6M22 9l-6 6" /></svg>
+        <span>Son</span>
+      </button>
+      <a class="menu-lien" href="https://github.com/kardiguemagassa/le-pendu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="plein"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z" /></svg>
+        <span>GitHub</span>
+      </a>
     </div>
-  </section>
+  </nav>
+
+  <!-- Panneau de réglage du son (s'ouvre sous le bouton « Son ») -->
+  <div id="panneau-son" popover>
+    <h2>Son de victoire</h2>
+    <form id="form-son">
+      <div id="choix-sons"></div>
+      <label class="interrupteur">
+        <input type="checkbox" id="muet">
+        <span class="glissiere" aria-hidden="true"></span>
+        Couper tous les sons
+      </label>
+    </form>
+  </div>
+
+  <main id="contenu">
+    <!-- ============ Page d'accueil ============ -->
+    <section id="accueil" class="ecran">
+      <h1 class="titre-suspendu" aria-label="Le Pendu">
+        <span class="petit-titre" aria-hidden="true">Le</span>
+        <span class="corde" aria-hidden="true">
+          <span class="tuile pendante">P</span>
+          <span class="tuile pendante">E</span>
+          <span class="tuile pendante">N</span>
+          <span class="tuile pendante">D</span>
+          <span class="tuile pendante">U</span>
+        </span>
+      </h1>
+
+      <p class="accroche">Trouvez le mot mystère avant que le bonhomme soit pendu. Vous avez droit à 6 erreurs.</p>
+
+      <form id="form-partie" class="reglages">
+        <fieldset>
+          <legend>Combien de lettres ?</legend>
+          <div class="choix-longueur">
+            <label><input type="radio" name="longueur" value="4"><span class="tuile">4</span></label>
+            <label><input type="radio" name="longueur" value="5"><span class="tuile">5</span></label>
+            <label><input type="radio" name="longueur" value="6" checked><span class="tuile">6</span></label>
+            <label><input type="radio" name="longueur" value="7"><span class="tuile">7</span></label>
+            <label><input type="radio" name="longueur" value="8"><span class="tuile">8</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="bouton bouton-principal">Jouer</button>
+      </form>
+    </section>
+
+    <!-- ============ Écran de jeu ============ -->
+    <section id="jeu" class="ecran" hidden>
+      <div class="plateau">
+        <div class="zone-pendu">
+          <svg id="pendu" viewBox="0 0 200 220" role="img" aria-label="Dessin du pendu">
+            <g class="potence">
+              <line x1="20" y1="210" x2="150" y2="210" />
+              <line x1="50" y1="210" x2="50" y2="15" />
+              <line x1="46" y1="15" x2="145" y2="15" />
+              <line x1="50" y1="48" x2="83" y2="15" />
+            </g>
+            <line class="corde-svg" x1="140" y1="15" x2="140" y2="40" />
+            <g class="bonhomme">
+              <circle class="etape" cx="140" cy="57" r="17" />
+              <line class="etape" x1="140" y1="74" x2="140" y2="135" />
+              <line class="etape" x1="140" y1="90" x2="115" y2="117" />
+              <line class="etape" x1="140" y1="90" x2="165" y2="117" />
+              <line class="etape" x1="140" y1="135" x2="118" y2="172" />
+              <line class="etape" x1="140" y1="135" x2="162" y2="172" />
+            </g>
+          </svg>
+          <div class="vies" aria-live="polite">
+            <div id="pastilles" aria-hidden="true"></div>
+            <p id="erreurs"></p>
+          </div>
+        </div>
+
+        <div class="zone-mot">
+          <p id="message" aria-live="polite"></p>
+          <div class="chevalet">
+            <div id="mot" aria-label="Mot à trouver"></div>
+          </div>
+          <div id="clavier" aria-label="Clavier"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Pied de page ============ -->
+  <footer class="pied">
+    <div class="pied-marque">
+      <span class="tuile logo-tuile" aria-hidden="true">P</span>
+      <p>Le Pendu, un projet de formation de 2022 réécrit en JavaScript, sans bibliothèque ni serveur.</p>
+    </div>
+    <ul class="pied-liens">
+      <li><a href="https://github.com/kardiguemagassa/le-pendu" target="_blank" rel="noopener">Code source</a></li>
+      <li><button type="button" id="pied-regles">Règles du jeu</button></li>
+      <li><a href="https://github.com/kardiguemagassa/le-pendu/issues" target="_blank" rel="noopener">Signaler un problème</a></li>
+    </ul>
+  </footer>
+
+  <!-- ============ Règles ============ -->
+  <dialog id="regles" class="fenetre">
+    <h2>Comment jouer</h2>
+    <ol class="liste-regles">
+      <li><span class="tuile">1</span><p>Choisissez la longueur du mot mystère, de 4 à 8 lettres.</p></li>
+      <li><span class="tuile">2</span><p>Proposez une lettre en cliquant sur le clavier, ou tapez-la au clavier de l’ordinateur.</p></li>
+      <li><span class="tuile">3</span><p>Si la lettre est dans le mot, elle se pose sur le chevalet. Sinon, le pendu se dessine un peu plus.</p></li>
+      <li><span class="tuile">4</span><p>Trouvez le mot avant la sixième erreur pour gagner.</p></li>
+    </ol>
+    <form method="dialog">
+      <button class="bouton bouton-principal">C’est parti</button>
+    </form>
+  </dialog>
 
   <!-- ============ Fin de partie ============ -->
-  <dialog id="fin">
+  <dialog id="fin" class="fenetre">
     <h2 id="fin-titre"></h2>
     <div id="fin-mot" class="mot-final" aria-hidden="true"></div>
     <p id="fin-texte"></p>
